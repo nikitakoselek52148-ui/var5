@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Инструкция по запуску — Учебная библиотека</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<header>
+    <a class="brand" href="index.php">Учебная библиотека</a>
+    <nav aria-label="Основная навигация">
+        <a href="index.php">Главная</a>
+        <a href="catalog.php">Книги</a>
+        <a href="contacts.php">Контакты</a>
+        <a href="README.html" aria-current="page">Инструкция</a>
+    </nav>
+</header>
+<main class="guide" id="main">
+    <h1>Учебная библиотека — вариант 5</h1>
+    <p>Расчётно-графическая работа по дисциплине «Web-программирование». Вариант 5: заготовка «Книжная полка», таблица <code>books</code>, дополнительное поле <code>author</code> (Автор) — строка 2–80 символов, записей на странице — 3.</p>
+
+    <h2>Запуск</h2>
+    <ol>
+        <li>Скопируйте папку <code>сайт2</code> в каталог сайтов локального сервера: <code>C:\xampp\htdocs\сайт2</code> (папку можно переименовать в <code>site</code>).</li>
+        <li>Запустите Apache и MySQL (в XAMPP — кнопками Start в панели управления).</li>
+        <li>Откройте phpMyAdmin → «Импорт» → выберите <code>variant_05.sql</code> → «Вперёд». Создастся база <code>variant_05</code> с таблицами <code>books</code>, <code>contacts</code>, <code>users</code> и 12 тестовыми книгами.</li>
+        <li>Проверьте <code>config.php</code> (или скопируйте <code>config.example.php</code> в <code>config.php</code> и укажите свой логин и пароль MySQL).</li>
+        <li>Откройте <a href="index.php">http://localhost/сайт2/index.php</a> (или <code>http://localhost/site/index.php</code>, если переименовали папку).</li>
+    </ol>
+    <p>Требования: PHP 8.0+, расширения <code>pdo_mysql</code> и <code>mbstring</code>.</p>
+
+    <h2>Возможности сайта</h2>
+    <ul>
+        <li><a href="index.php">Главная</a>: последние 3 книги, статистика (всего книг, средняя длина заглавия), количество книг каждого автора.</li>
+        <li><a href="catalog.php">Каталог</a>: поиск по заглавию, фильтр по автору (подстрока), сортировка (new, old, title), пагинация по 3 записи.</li>
+        <li><a href="detail.php?id=1">Подробности книги</a>: вывод по id, экранирование, добавление в избранное.</li>
+        <li><a href="contacts.php">Контакты</a>: данные из таблицы <code>contacts</code>.</li>
+        <li><a href="saved.php">Избранное</a>: список книг в сессии браузера.</li>
+        <li><a href="register.php">Регистрация</a>, <a href="login.php">вход</a>, профиль, выход.</li>
+        <li><a href="admin.php">Управление книгами</a>: CRUD только для роли <code>admin</code>.</li>
+        <li><a href="api-app.php">Книги без перезагрузки</a>: загрузка, добавление и удаление через fetch (изменения — только admin).</li>
+        <li><a href="api.php">api.php</a>: JSON-список книг без HTML.</li>
+    </ul>
+
+    <h2>Как получить администратора</h2>
+    <ol>
+        <li>Зарегистрируйтесь на сайте: <a href="register.php">register.php</a> — создаётся пользователь с ролью <code>user</code>.</li>
+        <li>Назначьте роль в базе данных (phpMyAdmin → SQL):
+            <pre><code>UPDATE users SET role = 'admin' WHERE email = 'ваш@email.test';</code></pre>
+        </li>
+        <li>Войдите заново: откроются управление книгами и изменение записей через API. Смена <code>admin</code> на <code>user</code> сразу отзывает доступ.</li>
+    </ol>
+
+    <h2>Состав папки</h2>
+    <ul>
+        <li><code>index.php</code>, <code>catalog.php</code>, <code>detail.php</code>, <code>contacts.php</code></li>
+        <li><code>admin.php</code>, <code>saved.php</code>, <code>register.php</code>, <code>login.php</code>, <code>logout.php</code>, <code>profile.php</code></li>
+        <li><code>api.php</code>, <code>api-books.php</code>, <code>api-app.php</code>, <code>api-books.js</code>, <code>catalog.js</code></li>
+        <li><code>bootstrap.php</code>, <code>auth.php</code>, <code>access.php</code>, <code>includes/</code></li>
+        <li><code>config.example.php</code>, <code>config.php</code>, <code>styles.css</code>, <code>variant_05.sql</code></li>
+        <li><code>README.md</code>, <code>README.html</code>, <code>plan.md</code>, <code>journal.md</code>, <code>report.md</code></li>
+    </ul>
+
+    <p class="notice">Все книги, авторы и контакты вымышлены и используются только в учебном проекте.</p>
+</main>
+<footer>
+    <p>Web-программирование · Учебный проект, 2026</p>
+    <p><a href="README.html">Инструкция по запуску</a></p>
+</footer>
+</body>
+</html>
